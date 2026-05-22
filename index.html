@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAR Kiala LUXURY</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#111;
+  color:white;
+}
+
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+  background:black;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  font-size:32px;
+  font-weight:bold;
+  color:red;
+}
+
+.cart{
+  background:red;
+  padding:12px 20px;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+.hero{
+  height:80vh;
+  background:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1400&auto=format&fit=crop') center/cover;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero-content{
+  background:rgba(0,0,0,0.6);
+  padding:40px;
+  border-radius:20px;
+  animation:fade 2s;
+}
+
+.hero h1{
+  font-size:60px;
+  margin-bottom:20px;
+}
+
+.hero p{
+  font-size:22px;
+  margin-bottom:25px;
+}
+
+.hero button{
+  padding:15px 35px;
+  border:none;
+  background:red;
+  color:white;
+  border-radius:10px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+
+.cars{
+  padding:60px 40px;
+}
+
+.section-title{
+  text-align:center;
+  font-size:40px;
+  margin-bottom:40px;
+}
+
+.car-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:#1d1d1d;
+  border-radius:20px;
+  overflow:hidden;
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 20px red;
+}
+
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:20px;
+}
+
+.card-content h2{
+  margin-bottom:10px;
+}
+
+.price{
+  color:#00ff99;
+  font-size:24px;
+  margin-bottom:15px;
+  font-weight:bold;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:red;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff3333;
+  transform:scale(1.03);
+}
+
+
+.cart-section{
+  padding:40px;
+}
+
+.cart-box{
+  background:#1d1d1d;
+  padding:30px;
+  border-radius:20px;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#222;
+  padding:15px;
+  margin:10px 0;
+  border-radius:10px;
+}
+
+.total{
+  margin-top:20px;
+  font-size:30px;
+  color:#00ff99;
+  font-weight:bold;
+}
+
+
+.payment-area{
+  margin-top:25px;
+}
+
+.payment-area select{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#222;
+  color:white;
+  font-size:16px;
+}
+
+
+.stock{
+  margin-top:20px;
+  background:#222;
+  padding:15px;
+  border-radius:10px;
+  color:#00ff99;
+  font-size:22px;
+}
+
+
+footer{
+  text-align:center;
+  padding:30px;
+  color:#aaa;
+}
+
+
+@keyframes fade{
+
+from{
+  opacity:0;
+  transform:translateY(40px);
+}
+
+to{
+  opacity:1;
+  transform:translateY(0);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+CAR LUXURY
+</div>
+
+<div class="cart">
+🛒 Carrinho:
+<span id="cart-count">0</span>
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Stand de Carros Luxuosos</h1>
+
+<p>
+Os melhores carros desportivos e modernos.
+</p>
+
+<button>
+Ver Carros
+</button>
+
+</div>
+
+</section>
+
+<section class="cars">
+
+<h1 class="section-title">
+Carros Disponíveis
+</h1>
+
+<div class="car-grid" id="cars"></div>
+
+</section>
+
+
+<section class="cart-section">
+
+<div class="cart-box">
+
+<h2>🛍️ Meu Carrinho</h2>
+
+<div id="cart-items"></div>
+
+<div class="total">
+Total: €
+<span id="total">0</span>
+</div>
+
+<div class="payment-area">
+
+<h2>Moeda de Pagamento</h2>
+
+<select>
+
+
+<option>Kwanza (Kz)</option>
+
+</select>
+
+</div>
+
+<div class="stock">
+Stock Disponível:
+<span id="stock">15</span>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 CAR Kiala LUXURY
+
+</footer>
+<button onclick="alert('compra finalizada!')"
+style="
+background-color: #ff3333;
+color: antiquewhite;
+padding: 12 px;
+border: none;
+border-radius: 10 px;
+cursor: pointer;
+
+">
+Finalizar compra
+</button>
+<script>
+
+const carros = [
+
+{
+id:1,
+nome:"Porsche Panamera",
+preco:85000,
+imagem:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:2,
+nome:"Dodge Challenger",
+preco:120000,
+imagem:"https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:3,
+nome:"Mercedes AMG",
+preco:95000,
+imagem:"https://images.unsplash.com/photo-1553440569-bcc63803a83d?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:4,
+nome:"BMW M4",
+preco:300000,
+imagem:"https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:5,
+nome:"Bugati ",
+preco:350000,
+imagem:"https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:6,
+nome:"Audi R8",
+preco:140000,
+imagem:"https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:7,
+nome:"Tesla Model S",
+preco:100000,
+imagem:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:8,
+nome:"Chevrolet Camaro",
+preco:75000,
+imagem:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:9,
+nome:"Ford Mustang",
+preco:80000,
+imagem:"https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:10,
+nome:"Lamborghini Veneno",
+preco:400000,
+imagem:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:11,
+nome:"Bugatti Chiron",
+preco:2000000,
+imagem:"https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:12,
+nome:"Range Rover Sport",
+preco:130000,
+imagem:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?q=80&w=1200&auto=format&fit=crop"
+},
+
+
+
+{
+id:14,
+nome:"Audi A5",
+preco:115000,
+imagem:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+id:15,
+nome:"Aston Martin DB11",
+preco:220000,
+imagem:"https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?q=80&w=1200&auto=format&fit=crop"
+}
+
+];
+
+const carrinho = [];
+
+let stock = 15;
+
+const carsContainer = document.getElementById("cars");
+
+const cartItems = document.getElementById("cart-items");
+
+const cartCount = document.getElementById("cart-count");
+
+const total = document.getElementById("total");
+
+carros.forEach(carro=>{
+
+carsContainer.innerHTML += `
+
+<div class="card">
+
+<img src="${carro.imagem}" alt="${carro.nome}">
+
+<div class="card-content">
+
+<h2>${carro.nome}</h2>
+
+<div class="price">
+€ ${carro.preco}
+</div>
+
+<button onclick="adicionarCarrinho(${carro.id})">
+Adicionar ao Carrinho
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+function adicionarCarrinho(id){
+
+if(stock <= 0){
+
+alert("Sem stock disponível");
+
+return;
+
+}
+
+const carro = carros.find(c=>c.id === id);
+
+carrinho.push(carro);
+
+stock--;
+
+document.getElementById("stock").innerText = stock;
+
+atualizarCarrinho();
+
+}
+
+function removerCarrinho(index){
+
+carrinho.splice(index,1);
+
+stock++;
+
+document.getElementById("stock").innerText = stock;
+
+atualizarCarrinho();
+
+}
+
+function atualizarCarrinho(){
+
+cartItems.innerHTML = "";
+
+let soma = 0;
+
+carrinho.forEach((item,index)=>{
+
+soma += item.preco;
+
+cartItems.innerHTML += `
+
+<div class="cart-item">
+
+<div>
+
+<h3>${item.nome}</h3>
+
+<p>€ ${item.preco}</p>
+
+</div>
+
+<button onclick="removerCarrinho(${index})"
+style="width:auto;padding:10px 15px;">
+Remover
+</button>
+
+</div>
+
+`;
+
+});
+
+cartCount.innerText = carrinho.length;
+
+total.innerText = soma;
+
+}
+
+function comprar(){
+
+alert("compra Finalizada com sucesso!");
+
+}
+
+</script>
+
+</body>
+</html>
